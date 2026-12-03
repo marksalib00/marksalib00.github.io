@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Papyri: research papers, one at a time</title>
+<meta name="description" content="Papyri is a free iPhone app for keeping up with research. A feed of new papers on your topics, with folders, discussions and colleagues.">
+<link rel="icon" type="image/png" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<meta name="apple-itunes-app" content="app-id=6812509741">
+<meta property="og:title" content="Papyri">
+<meta property="og:description" content="A feed of new research papers on your topics. Free on the App Store.">
+<meta property="og:image" content="https://paperfeedapp.com/icon.png">
+<style>
+  :root {
+    --navy: #12233E;
+    --navy-2: #1B3152;
+    --parchment: #F5ECD9;
+    --parchment-2: #EADFC6;
+    --copper: #B5651D;
+    --ink: #12233E;
+    --muted: #4A5568;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    background: var(--parchment);
+    line-height: 1.55;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+  header.hero { background: var(--navy); color: var(--parchment); }
+  .nav { display: flex; align-items: center; justify-content: space-between; padding: 20px 0; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: Georgia, "Times New Roman", serif; font-size: 22px; letter-spacing: 0.5px; }
+  .brand img { width: 36px; height: 36px; border-radius: 9px; }
+  .nav a.small { font-size: 15px; opacity: 0.85; text-decoration: none; }
+  .nav a.small:hover { opacity: 1; text-decoration: underline; }
+
+  .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 48px; align-items: center; padding: 48px 0 88px; }
+  .hero h1 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; font-size: clamp(36px, 5.4vw, 60px); line-height: 1.08; margin: 0 0 20px; }
+  .hero h1 em { color: #E7A867; font-style: italic; }
+  .hero p.lede { font-size: 19px; max-width: 34em; margin: 0 0 32px; color: #E6DCC6; }
+  .cta { display: inline-flex; align-items: center; gap: 10px; background: var(--parchment); color: var(--navy); text-decoration: none; font-weight: 600; font-size: 17px; padding: 14px 22px; border-radius: 12px; border: 2px solid var(--parchment); }
+  .cta:hover { background: transparent; color: var(--parchment); }
+  .cta svg { width: 20px; height: 20px; }
+  .free { display: block; margin-top: 12px; font-size: 14px; color: #C9BFA9; }
+  .hero-art { display: flex; justify-content: center; }
+  .hero-art img { width: min(320px, 70vw); height: auto; border-radius: 22%; box-shadow: 0 24px 60px rgba(0,0,0,0.35); }
+
+  section { padding: 80px 0; }
+  section h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; font-size: clamp(28px, 3.6vw, 38px); margin: 0 0 12px; }
+  .intro { max-width: 40em; color: var(--muted); font-size: 18px; margin: 0 0 40px; }
+
+  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+  .feature { background: #FBF6EA; border: 1px solid var(--parchment-2); border-radius: 16px; padding: 24px; }
+  .feature .icon { width: 40px; height: 40px; border-radius: 10px; background: var(--navy); color: var(--parchment); display: flex; align-items: center; justify-content: center; margin-bottom: 14px; }
+  .feature .icon svg { width: 22px; height: 22px; }
+  .feature h3 { margin: 0 0 6px; font-size: 18px; }
+  .feature p { margin: 0; color: var(--muted); font-size: 16px; }
+  .soon { display: inline-block; font-size: 12px; font-weight: 600; color: var(--copper); border: 1px solid var(--copper); border-radius: 999px; padding: 1px 8px; margin-left: 6px; vertical-align: 2px; }
+
+  .band { background: var(--navy-2); color: var(--parchment); }
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 28px; counter-reset: step; }
+  .step { border-top: 2px solid var(--copper); padding-top: 16px; }
+  .step::before { counter-increment: step; content: counter(step); font-family: Georgia, serif; font-size: 34px; color: #E7A867; display: block; margin-bottom: 4px; }
+  .step h3 { margin: 0 0 6px; font-size: 18px; }
+  .step p { margin: 0; color: #D9CFB8; }
+  .band .intro { color: #D9CFB8; }
+
+  .closing { text-align: center; }
+  .closing .intro { margin-left: auto; margin-right: auto; }
+  .closing .cta { background: var(--navy); color: var(--parchment); border-color: var(--navy); }
+  .closing .cta:hover { background: transparent; color: var(--navy); }
+
+  footer { border-top: 1px solid var(--parchment-2); padding: 28px 0 40px; font-size: 14px; color: var(--muted); }
+  .foot { display: flex; flex-wrap: wrap; gap: 12px 28px; justify-content: space-between; align-items: center; }
+  .foot nav { display: flex; flex-wrap: wrap; gap: 20px; }
+
+  @media (max-width: 760px) {
+    .hero-grid { grid-template-columns: 1fr; padding: 24px 0 64px; gap: 36px; }
+    .hero-art { order: -1; }
+    .hero-art img { width: 160px; }
+    section { padding: 60px 0; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="nav">
+      <a class="brand" href="/"><img src="/icon.png" alt="">Papyri</a>
+      <a class="small" href="https://apps.apple.com/app/papyri/id6812509741">Get the app</a>
+    </div>
+    <div class="hero-grid">
+      <div>
+        <h1>Keep up with research, <em>one paper at a time.</em></h1>
+        <p class="lede">Papyri is a feed of new papers on the topics you work on. Read the abstract, save it, ask the authors a question, and move on to the next.</p>
+        <a class="cta" href="https://apps.apple.com/app/papyri/id6812509741">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.13 1.74-3.16 1.82-3.21-1-1.45-2.54-1.65-3.08-1.67-1.31-.13-2.56.77-3.22.77-.67 0-1.69-.75-2.78-.73-1.43.02-2.75.83-3.48 2.11-1.49 2.58-.38 6.39 1.06 8.48.71 1.02 1.55 2.17 2.65 2.13 1.07-.04 1.47-.69 2.76-.69 1.28 0 1.65.69 2.77.67 1.15-.02 1.87-1.04 2.57-2.07.82-1.19 1.15-2.34 1.17-2.4-.03-.01-2.22-.85-2.24-3.39zM14.25 6.34c.58-.71.98-1.7.87-2.68-.84.04-1.87.57-2.47 1.27-.54.62-1.02 1.63-.89 2.59.94.07 1.9-.48 2.49-1.18z"/></svg>
+          Download on the App Store
+        </a>
+        <span class="free">Free for iPhone</span>
+      </div>
+      <div class="hero-art"><img src="/icon.png" alt="The Papyri app icon: a scroll with the letter P"></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="wrap">
+      <h2>Built for how researchers read</h2>
+      <p class="intro">Papers come from Europe PMC, which covers PubMed and preprint servers like bioRxiv and medRxiv. The more you read, the better your feed gets.</p>
+      <div class="features">
+        <div class="feature">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></div>
+          <h3>A feed of new papers</h3>
+          <p>Pick your topics and get recent papers on them, one card at a time. Tap a keyword to explore it, or follow a topic to hear about new papers.</p>
+        </div>
+        <div class="feature">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div>
+          <h3>Folders you can share</h3>
+          <p>Save papers into folders for a project or journal club, and share a folder with colleagues. It stays up to date as you add papers.</p>
+        </div>
+        <div class="feature">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></div>
+          <h3>Questions and discussion</h3>
+          <p>Ask a question or comment on any paper. Authors who claim their papers see new questions and can answer them.</p>
+        </div>
+        <div class="feature">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2 8 12.7 4 8.8 9.5 8z"/></svg></div>
+          <h3>Verified researchers</h3>
+          <p>Connect your ORCID iD to show a verified badge and list your own papers on your profile.</p>
+        </div>
+        <div class="feature">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.6c1.9.7 3.1 2.6 3.5 5.4"/></svg></div>
+          <h3>Follow people</h3>
+          <p>Follow colleagues to see the papers they claim and the questions they ask, all in one activity view.</p>
+        </div>
+        <div class="feature">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></div>
+          <h3>Export to your library <span class="soon">Coming soon</span></h3>
+          <p>Send saved papers or a whole folder to Zotero, Mendeley or EndNote, or as BibTeX for LaTeX.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>Up and running in a minute</h2>
+      <p class="intro">No setup beyond picking what you care about.</p>
+      <div class="steps">
+        <div class="step"><h3>Pick your topics</h3><p>Choose a few fields to start. Searching and saving teach the feed the rest.</p></div>
+        <div class="step"><h3>Read and save</h3><p>Swipe through abstracts. Save what matters into folders and open the full paper in one tap.</p></div>
+        <div class="step"><h3>Bring your lab</h3><p>Follow colleagues, share folders and keep the discussion next to the paper.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing">
+    <div class="wrap">
+      <h2>Start reading on Papyri</h2>
+      <p class="intro">Free on the App Store for iPhone.</p>
+      <a class="cta" href="https://apps.apple.com/app/papyri/id6812509741">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.13 1.74-3.16 1.82-3.21-1-1.45-2.54-1.65-3.08-1.67-1.31-.13-2.56.77-3.22.77-.67 0-1.69-.75-2.78-.73-1.43.02-2.75.83-3.48 2.11-1.49 2.58-.38 6.39 1.06 8.48.71 1.02 1.55 2.17 2.65 2.13 1.07-.04 1.47-.69 2.76-.69 1.28 0 1.65.69 2.77.67 1.15-.02 1.87-1.04 2.57-2.07.82-1.19 1.15-2.34 1.17-2.4-.03-.01-2.22-.85-2.24-3.39zM14.25 6.34c.58-.71.98-1.7.87-2.68-.84.04-1.87.57-2.47 1.27-.54.62-1.02 1.63-.89 2.59.94.07 1.9-.48 2.49-1.18z"/></svg>
+        Download on the App Store
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>&copy; 2026 Papyri</span>
+    <nav>
+      <a href="/paperfeed-privacy/">Privacy policy</a>
+      <a href="mailto:paperfeedapp@gmail.com">Contact</a>
+      <a href="https://apps.apple.com/app/papyri/id6812509741">App Store</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>
